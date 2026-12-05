@@ -9,6 +9,11 @@ Live: https://www.martinklein.co/report.berlin/
 ## How it works
 
 - React 18 + TypeScript + Vite + Tailwind CSS, one page, no backend.
+- Look: paper, ink and the two road-sign colours (traffic yellow as the accent, traffic red only
+  for the emergency numbers), barrier tape as the one decoration. Fonts Barlow and Barlow
+  Condensed, self-hosted via `@fontsource` (no font CDN). Tokens in `tailwind.config.js`.
+- A search box filters all entries; it matches names, descriptions and the `keywords` of each
+  entry in both languages, ignoring case and umlauts (`src/search.ts`).
 - All entries live in [`src/data/services.ts`](src/data/services.ts): name and description in
   both languages, one URL (or one per language) and optional hotline numbers. The page builds
   its sections from that list. UI text is in [`src/data/ui.ts`](src/data/ui.ts).

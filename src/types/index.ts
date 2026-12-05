@@ -1,5 +1,3 @@
-import type { LucideIcon } from 'lucide-react';
-
 export type Language = 'de' | 'en';
 
 /** A text in both languages. */
@@ -17,7 +15,8 @@ export interface Hotline {
 export interface Service {
   id: string;
   category: CategoryId;
-  icon: LucideIcon;
+  /** Comma-separated search words (synonyms people might type), per language. */
+  keywords?: Localized;
   name: Localized;
   desc: Localized;
   /** One URL for both languages, or one per language. */

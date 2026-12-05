@@ -1,20 +1,3 @@
-import {
-  AlertCircle,
-  Building,
-  Bus,
-  Droplet,
-  FileText,
-  Flame,
-  Lightbulb,
-  MapPin,
-  Phone,
-  Scale,
-  Shield,
-  Train,
-  Construction,
-  Wrench,
-  Zap,
-} from 'lucide-react';
 import type { CategoryId, Language, Service } from '../types';
 
 /**
@@ -40,7 +23,10 @@ export const services: Service[] = [
   {
     id: 'ordnungsamt',
     category: 'cityorder',
-    icon: Wrench,
+    keywords: {
+      de: 'Müll, Sperrmüll, Schlagloch, Gehweg, Straße, Falschparker, Parken, Graffiti, Spielplatz, Lärm, Ruhestörung, Hundekot, Baum, Schrottrad, Autowrack, Ordnungsamt, Wasserrohr, Gully',
+      en: 'rubbish, trash, garbage, bulky waste, pothole, pavement, sidewalk, street, road, parking, graffiti, playground, noise, dog poo, tree, abandoned bike, abandoned car, public order',
+    },
     name: { de: 'Ordnungsamt-Online', en: 'Ordnungsamt Online (public order office)' },
     desc: {
       de: 'Wilder Müll, Falschparker, Schlaglöcher, kaputte Spielplätze, Graffiti, Lärm. Mit Foto und Standort auf der Karte.',
@@ -51,7 +37,10 @@ export const services: Service[] = [
   {
     id: 'ampel',
     category: 'cityorder',
-    icon: Construction,
+    keywords: {
+      de: 'Ampel, Lichtsignal, Fußgängerampel, Kreuzung, Signal',
+      en: 'traffic light, signal, pedestrian crossing, crossing, junction',
+    },
     name: { de: 'Ampelstörung melden', en: 'Report a broken traffic light' },
     desc: {
       de: 'Ausgefallene oder defekte Ampeln, per Adresse oder Ampel-Nummer. Die Senatsverwaltung verweist auf dieses Formular.',
@@ -62,7 +51,10 @@ export const services: Service[] = [
   {
     id: 'beleuchtung',
     category: 'cityorder',
-    icon: Lightbulb,
+    keywords: {
+      de: 'Laterne, Straßenlaterne, Licht, dunkel, Beleuchtung',
+      en: 'street lamp, street light, lamp post, light, dark',
+    },
     name: { de: 'Straßenbeleuchtung', en: 'Street lighting' },
     desc: {
       de: 'Defekte Straßenlaternen. Stromnetz Berlin betreibt die öffentliche Beleuchtung im Auftrag des Landes; Meldung per Karte, App oder Telefon.',
@@ -74,7 +66,10 @@ export const services: Service[] = [
   {
     id: 'wegli',
     category: 'cityorder',
-    icon: AlertCircle,
+    keywords: {
+      de: 'Falschparker, Radweg, Gehweg, zugeparkt, Kennzeichen, App',
+      en: 'parking, bike lane, cycle lane, footpath, blocked, licence plate, app',
+    },
     name: { de: 'weg.li', en: 'weg.li' },
     desc: {
       de: 'Falschparker auf Geh- und Radwegen mit Foto melden. Die App liest Kennzeichen und Ort aus und schickt die Anzeige an die Bußgeldstelle.',
@@ -87,7 +82,10 @@ export const services: Service[] = [
   {
     id: 'internetwache',
     category: 'police',
-    icon: FileText,
+    keywords: {
+      de: 'Anzeige, Diebstahl, Fahrraddiebstahl, Betrug, Sachbeschädigung, Strafanzeige, Online',
+      en: 'police report, theft, stolen bike, fraud, vandalism, crime, online',
+    },
     name: { de: 'Internetwache der Polizei', en: 'Police online station' },
     desc: {
       de: 'Online-Anzeige bei der Polizei Berlin, z. B. Diebstahl, Betrug, Sachbeschädigung. Nur wenn keine akute Gefahr besteht.',
@@ -98,7 +96,10 @@ export const services: Service[] = [
   {
     id: 'polizeihinweis',
     category: 'police',
-    icon: Shield,
+    keywords: {
+      de: 'anonym, Hinweis, Straftat, Zeuge',
+      en: 'anonymous, tip, crime, witness, whistleblower',
+    },
     name: { de: 'Anonymer Hinweis an die Polizei', en: 'Anonymous tip to the police' },
     desc: {
       de: 'Hinweise zu Straftaten geben, ohne den eigenen Namen zu nennen (Hinweisgebersystem der Polizei Berlin).',
@@ -109,7 +110,10 @@ export const services: Service[] = [
   {
     id: 'bussgeldstelle',
     category: 'police',
-    icon: FileText,
+    keywords: {
+      de: 'Parkverstoß, Falschparker, Halteverbot, Bußgeld, Anzeige, E-Mail',
+      en: 'parking violation, no stopping, fine, report, email',
+    },
     name: {
       de: 'Bußgeldstelle: Parkverstöße anzeigen',
       en: 'Fines office: report parking violations',
@@ -123,7 +127,10 @@ export const services: Service[] = [
   {
     id: 'polizeiabschnitt',
     category: 'police',
-    icon: MapPin,
+    keywords: {
+      de: 'Polizei, Wache, Revier, Abschnitt',
+      en: 'police, police station, precinct',
+    },
     name: { de: 'Polizeiabschnitt finden', en: 'Find your police station' },
     desc: {
       de: 'Den zuständigen Abschnitt für eine Adresse finden, für Anzeigen und Beratung vor Ort.',
@@ -136,7 +143,10 @@ export const services: Service[] = [
   {
     id: 'bvg',
     category: 'transport',
-    icon: Bus,
+    keywords: {
+      de: 'U-Bahn, Bus, Tram, Straßenbahn, Verspätung, Fundsachen, Fundbüro, Anzeige, dreckig, Ticket',
+      en: 'u-bahn, subway, underground, metro, bus, tram, delay, lost and found, lost property, dirty, ticket',
+    },
     name: { de: 'BVG Kundenservice', en: 'BVG customer service' },
     desc: {
       de: 'U-Bahn, Tram, Bus: Verspätungen, Sauberkeit, defekte Anzeigen, Fundsachen. Chatbot rund um die Uhr, E-Mail an info@bvg.de.',
@@ -147,7 +157,10 @@ export const services: Service[] = [
   {
     id: 'sbahn',
     category: 'transport',
-    icon: Train,
+    keywords: {
+      de: 'S-Bahn, Zug, Verspätung, Störung, dreckig, Schmutz, WhatsApp, Mängel',
+      en: 's-bahn, train, delay, disruption, dirty, mess, whatsapp, defect',
+    },
     name: { de: 'S-Bahn Berlin', en: 'S-Bahn Berlin' },
     desc: {
       de: 'Störungen, Mängel, Verspätungen: Kundentelefon rund um die Uhr, Formulare nach Thema. Verschmutzte Züge auch per WhatsApp (zuerst „Hallo“ schicken).',
@@ -162,7 +175,10 @@ export const services: Service[] = [
   {
     id: 'sbahnnotfall',
     category: 'transport',
-    icon: Phone,
+    keywords: {
+      de: 'Bahnhof, Sicherheit, Belästigung, Hilfe, Notrufsäule',
+      en: 'station, security, harassment, help, emergency call point',
+    },
     name: { de: 'S-Bahn: Hilfe am Bahnhof', en: 'S-Bahn: help at the station' },
     desc: {
       de: 'Sicherheit und Hilfe am Bahnhof (3-S-Zentrale), Notrufsäulen und weitere Hotlines.',
@@ -174,7 +190,10 @@ export const services: Service[] = [
   {
     id: 'aufzuege',
     category: 'transport',
-    icon: Wrench,
+    keywords: {
+      de: 'Aufzug, Fahrstuhl, Lift, Rolltreppe, Rollstuhl, Kinderwagen, barrierefrei',
+      en: 'lift, elevator, escalator, wheelchair, pram, stroller, step-free, accessible',
+    },
     name: { de: 'Aufzugsstörungen (VBB)', en: 'Lift outages (VBB)' },
     desc: {
       de: 'Live-Liste defekter Aufzüge an U- und S-Bahnhöfen, mit voraussichtlichem Ende. Daten von BrokenLifts (Sozialhelden e.V.). Wichtig mit Rollstuhl oder Kinderwagen.',
@@ -188,7 +207,10 @@ export const services: Service[] = [
   {
     id: 'bahn',
     category: 'transport',
-    icon: Train,
+    keywords: {
+      de: 'Deutsche Bahn, Regionalbahn, RE, ICE, Fernverkehr, Zug, Bahnhof',
+      en: 'deutsche bahn, regional train, intercity, train, station',
+    },
     name: { de: 'Deutsche Bahn', en: 'Deutsche Bahn' },
     desc: {
       de: 'Regional- und Fernverkehr, Bahnhöfe: Kontaktformulare nach Anliegen.',
@@ -204,7 +226,10 @@ export const services: Service[] = [
   {
     id: 'wasser',
     category: 'utilities',
-    icon: Droplet,
+    keywords: {
+      de: 'Wasser, Rohrbruch, kein Wasser, Abwasser, Gully, Kanal, Überschwemmung, Hydrant',
+      en: 'water, burst pipe, no water, sewage, drain, sewer, flooding, hydrant',
+    },
     name: { de: 'Berliner Wasserbetriebe', en: 'Berliner Wasserbetriebe (water)' },
     desc: {
       de: 'Rohrbruch, kein Wasser, Abwasser, verstopfte Gullys. Störungsdienst rund um die Uhr, kostenlos.',
@@ -216,7 +241,10 @@ export const services: Service[] = [
   {
     id: 'strom',
     category: 'utilities',
-    icon: Zap,
+    keywords: {
+      de: 'Strom, Stromausfall, kein Strom, Netz',
+      en: 'power, power cut, outage, blackout, electricity',
+    },
     name: { de: 'Stromnetz Berlin', en: 'Stromnetz Berlin (power)' },
     desc: {
       de: 'Stromausfall und Störungen im Netz. Rund um die Uhr, kostenlos.',
@@ -228,7 +256,10 @@ export const services: Service[] = [
   {
     id: 'gas',
     category: 'utilities',
-    icon: Flame,
+    keywords: {
+      de: 'Gas, Gasgeruch, riecht nach Gas, Leck',
+      en: 'gas, gas smell, smells of gas, leak',
+    },
     name: { de: 'Gasgeruch / Gasstörung (NBB)', en: 'Gas smell / gas fault (NBB)' },
     desc: {
       de: 'Bei Gasgeruch: kein Licht schalten, Fenster auf, Haus verlassen, von draußen anrufen. NBB betreibt das Berliner Gasnetz.',
@@ -240,7 +271,10 @@ export const services: Service[] = [
   {
     id: 'bew',
     category: 'utilities',
-    icon: Zap,
+    keywords: {
+      de: 'Heizung, Fernwärme, Wärme, kalt, Warmwasser',
+      en: 'heating, district heating, heat, cold, hot water',
+    },
     name: { de: 'Fernwärme (BEW)', en: 'District heating (BEW)' },
     desc: {
       de: 'Störungen bei der Fernwärme der Berliner Energie und Wärme.',
@@ -254,7 +288,10 @@ export const services: Service[] = [
   {
     id: 'degewo',
     category: 'housing',
-    icon: Building,
+    keywords: {
+      de: 'Vermieter, Wohnung, Reparatur, Schaden, Heizung, Mieter',
+      en: 'landlord, flat, apartment, repair, damage, heating, tenant',
+    },
     name: { de: 'degewo', en: 'degewo' },
     desc: {
       de: 'Mieterservice; Notfälle rund um die Uhr unter derselben Nummer.',
@@ -266,7 +303,10 @@ export const services: Service[] = [
   {
     id: 'gesobau',
     category: 'housing',
-    icon: Building,
+    keywords: {
+      de: 'Vermieter, Wohnung, Reparatur, Schaden, Mieter, App',
+      en: 'landlord, flat, apartment, repair, damage, tenant, app',
+    },
     name: { de: 'GESOBAU', en: 'GESOBAU' },
     desc: {
       de: 'Mieterservice; Schäden auch über die GESOBAU-App melden.',
@@ -277,7 +317,10 @@ export const services: Service[] = [
   {
     id: 'gewobag',
     category: 'housing',
-    icon: Building,
+    keywords: {
+      de: 'Vermieter, Wohnung, Reparatur, Schaden, Mieter',
+      en: 'landlord, flat, apartment, repair, damage, tenant',
+    },
     name: { de: 'Gewobag', en: 'Gewobag' },
     desc: { de: 'Kontakte für Mieterinnen und Mieter.', en: 'Contacts for tenants.' },
     url: 'https://www.gewobag.de/ueber-uns/kontakte/fuer-unsere-mieter/',
@@ -285,7 +328,10 @@ export const services: Service[] = [
   {
     id: 'howoge',
     category: 'housing',
-    icon: Building,
+    keywords: {
+      de: 'Vermieter, Wohnung, Reparatur, Schaden, Mieter',
+      en: 'landlord, flat, apartment, repair, damage, tenant',
+    },
     name: { de: 'HOWOGE', en: 'HOWOGE' },
     desc: { de: 'Mieterservice und Kontakt.', en: 'Tenant service and contact.' },
     url: 'https://www.howoge.de/mieterservice/kontakt.html',
@@ -293,7 +339,10 @@ export const services: Service[] = [
   {
     id: 'stadtundland',
     category: 'housing',
-    icon: Building,
+    keywords: {
+      de: 'Vermieter, Wohnung, Reparatur, Notdienst, Mieter',
+      en: 'landlord, flat, apartment, repair, emergency, tenant',
+    },
     name: { de: 'STADT UND LAND', en: 'STADT UND LAND' },
     desc: {
       de: 'Zentraler Kundenservice, Notdienst und Kleinreparaturen.',
@@ -304,7 +353,10 @@ export const services: Service[] = [
   {
     id: 'wbm',
     category: 'housing',
-    icon: Building,
+    keywords: {
+      de: 'Vermieter, Wohnung, Reparatur, Schaden, Mieter',
+      en: 'landlord, flat, apartment, repair, damage, tenant',
+    },
     name: { de: 'WBM', en: 'WBM' },
     desc: {
       de: 'Reparaturservice: Schäden zentral melden.',
@@ -315,7 +367,10 @@ export const services: Service[] = [
   {
     id: 'vonovia',
     category: 'housing',
-    icon: Building,
+    keywords: {
+      de: 'Vermieter, Deutsche Wohnen, Wohnung, Reparatur, Mieter',
+      en: 'landlord, deutsche wohnen, flat, apartment, repair, tenant',
+    },
     name: { de: 'Vonovia', en: 'Vonovia' },
     desc: {
       de: 'Kundenservice des größten privaten Vermieters in Berlin.',
@@ -328,7 +383,10 @@ export const services: Service[] = [
   {
     id: 'bereitschaftsdienst',
     category: 'other',
-    icon: Phone,
+    keywords: {
+      de: 'Arzt, krank, Wochenende, nachts, Praxis, 116117',
+      en: 'doctor, ill, sick, weekend, night, gp, 116117',
+    },
     name: { de: 'Ärztlicher Bereitschaftsdienst', en: 'Out-of-hours doctor' },
     desc: {
       de: 'Wenn die Praxis zu hat und es kein Notfall ist. Bei Lebensgefahr immer 112.',
@@ -339,7 +397,10 @@ export const services: Service[] = [
   {
     id: 'datenschutz',
     category: 'other',
-    icon: Shield,
+    keywords: {
+      de: 'Datenschutz, DSGVO, Daten, Kamera, Videoüberwachung',
+      en: 'data protection, gdpr, privacy, data, camera, cctv',
+    },
     name: { de: 'Datenschutzbeschwerde', en: 'Data protection complaint' },
     desc: {
       de: 'Beschwerde bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.',
@@ -350,7 +411,10 @@ export const services: Service[] = [
   {
     id: 'verbraucherzentrale',
     category: 'other',
-    icon: Scale,
+    keywords: {
+      de: 'Verbraucher, Vertrag, Abzocke, Firma, Kündigung, Rundfunkbeitrag, Energie',
+      en: 'consumer, contract, scam, company, cancellation, broadcasting fee, energy',
+    },
     name: {
       de: 'Verbraucherzentrale Berlin',
       en: 'Verbraucherzentrale Berlin (consumer advice)',
@@ -364,7 +428,10 @@ export const services: Service[] = [
   {
     id: 'lads',
     category: 'other',
-    icon: Shield,
+    keywords: {
+      de: 'Diskriminierung, Rassismus, Benachteiligung, Antidiskriminierung',
+      en: 'discrimination, racism, unfair treatment, equal treatment',
+    },
     name: { de: 'Diskriminierung melden', en: 'Report discrimination' },
     desc: {
       de: 'Meldestellen bei Diskriminierung, aus dem Berliner Beratungswegweiser der Landesstelle für Gleichbehandlung.',
@@ -375,7 +442,10 @@ export const services: Service[] = [
   {
     id: 'aekb',
     category: 'other',
-    icon: Shield,
+    keywords: {
+      de: 'Arzt, Ärztin, Behandlungsfehler, Patient, Beschwerde',
+      en: 'doctor, malpractice, patient, complaint',
+    },
     name: {
       de: 'Ärztekammer: Patientenbeschwerden',
       en: 'Medical association: patient complaints',
@@ -389,7 +459,10 @@ export const services: Service[] = [
   {
     id: 'rak',
     category: 'other',
-    icon: Scale,
+    keywords: {
+      de: 'Anwalt, Anwältin, Rechtsanwalt, Beschwerde',
+      en: 'lawyer, attorney, complaint',
+    },
     name: { de: 'Rechtsanwaltskammer: Beschwerden', en: 'Bar association: complaints' },
     desc: {
       de: 'Beschwerden über Rechtsanwältinnen und Rechtsanwälte.',
@@ -400,7 +473,10 @@ export const services: Service[] = [
   {
     id: 'ihk',
     category: 'other',
-    icon: Wrench,
+    keywords: {
+      de: 'Ausbildung, Azubi, Betrieb, Lehre',
+      en: 'apprenticeship, apprentice, trainee, employer',
+    },
     name: { de: 'IHK: Probleme in der Ausbildung', en: 'IHK: problems in an apprenticeship' },
     desc: {
       de: 'Konflikte im Ausbildungsverhältnis an die IHK Berlin melden.',
@@ -411,7 +487,10 @@ export const services: Service[] = [
   {
     id: 'machmeldung',
     category: 'other',
-    icon: MapPin,
+    keywords: {
+      de: 'Übersicht, Meldestelle, sonstiges',
+      en: 'overview, reporting office, other',
+    },
     name: { de: 'Mach Meldung!', en: 'Mach Meldung!' },
     desc: {
       de: 'Eine weitere Übersicht über Meldestellen in Berlin.',
