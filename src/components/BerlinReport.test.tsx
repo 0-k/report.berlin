@@ -1,88 +1,106 @@
-import { describe, it, expect } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
 import BerlinReport from './BerlinReport';
 
+function setBrowserLanguage(language: string) {
+  vi.spyOn(window.navigator, 'language', 'get').mockReturnValue(language);
+}
+
 describe('BerlinReport', () => {
-  it('renders the main title in German by default', () => {
-    render(<BerlinReport />);
-    expect(screen.getByText('Probleme in Berlin melden')).toBeInTheDocument();
+  beforeEach(() => {
+    window.localStorage.clear();
+    window.history.replaceState(null, '', '/');
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
-  it('toggles language when button is clicked', () => {
+  it('follows a German browser', () => {
+    setBrowserLanguage('de-DE');
     render(<BerlinReport />);
-
-    // Initially in German
-    expect(screen.getByText('Probleme in Berlin melden')).toBeInTheDocument();
-
-    // Find and click the language toggle button
-    const toggleButton = screen.getByRole('button', { name: /English/i });
-    fireEvent.click(toggleButton);
-
-    // Should now be in English
-    expect(screen.getByText('Report Problems in Berlin')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Probleme in Berlin melden'
+    );
+    expect(document.documentElement.lang).toBe('de');
   });
 
-  it('renders emergency banner with 112 and 110', () => {
+  it('falls back to English for other browsers', () => {
+    setBrowserLanguage('fr-FR');
     render(<BerlinReport />);
-
-    expect(screen.getByText('112')).toBeInTheDocument();
-    expect(screen.getByText('110')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Report problems in Berlin'
+    );
+    expect(document.documentElement.lang).toBe('en');
   });
 
-  it('renders featured Ordnungsamt section', () => {
+  it('lets ?lang= override the browser', () => {
+    setBrowserLanguage('de-DE');
+    window.history.replaceState(null, '', '/?lang=en');
     render(<BerlinReport />);
-
-    const ordnungsamtElements = screen.getAllByText('Ordnungsamt Berlin (Online)');
-    expect(ordnungsamtElements.length).toBeGreaterThan(0);
-    expect(ordnungsamtElements[0]).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Report problems in Berlin'
+    );
   });
 
-  it('renders all category sections', () => {
+  it('switches language, updates the page title and remembers the choice', () => {
+    setBrowserLanguage('de-DE');
     render(<BerlinReport />);
-
-    expect(screen.getByText('Stadt & Ordnung')).toBeInTheDocument();
-    expect(screen.getByText('Öffentlicher Verkehr')).toBeInTheDocument();
-    expect(screen.getByText('Versorgung')).toBeInTheDocument();
-    expect(screen.getByText('Wohnen')).toBeInTheDocument();
-    expect(screen.getByText('Weitere Meldestellen')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'English' }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Report problems in Berlin'
+    );
+    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true');
+    expect(document.title).toContain('Report problems in Berlin');
+    expect(window.localStorage.getItem('lang')).toBe('en');
   });
 
-  it('renders transport services', () => {
+  it('shows the emergency numbers as phone links', () => {
+    setBrowserLanguage('de-DE');
     render(<BerlinReport />);
-
-    expect(screen.getByText('BVG')).toBeInTheDocument();
-    expect(screen.getByText('S-Bahn Berlin')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Anrufen 112:/ })).toHaveAttribute('href', 'tel:112');
+    expect(screen.getByRole('link', { name: /^Anrufen 110:/ })).toHaveAttribute('href', 'tel:110');
   });
 
-  it('renders utility services', () => {
+  it('features Ordnungsamt-Online once, not again in its category', () => {
+    setBrowserLanguage('de-DE');
     render(<BerlinReport />);
-
-    expect(screen.getByText('Berliner Wasserbetriebe')).toBeInTheDocument();
-    expect(screen.getByText(/Stromnetz Berlin - Stromausfall/)).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { name: 'Ordnungsamt-Online' })).toHaveLength(1);
+    expect(screen.getByRole('link', { name: /Jetzt melden: Ordnungsamt-Online/ })).toHaveAttribute(
+      'href',
+      'https://ordnungsamt.berlin.de/frontend/meldungNeu/wo'
+    );
   });
 
-  it('renders housing services', () => {
+  it('renders every category heading', () => {
+    setBrowserLanguage('en-GB');
     render(<BerlinReport />);
-
-    expect(screen.getByText('Degewo')).toBeInTheDocument();
-    expect(screen.getByText('Gewobag')).toBeInTheDocument();
+    for (const name of [
+      'Streets & public space',
+      'Police & reports',
+      'Public transport',
+      'Water, power, gas, heating',
+      'Housing',
+      'Other complaint offices',
+    ]) {
+      expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument();
+    }
   });
 
-  it('renders footer disclaimer', () => {
+  it('opens external sites in a new tab and uses the language-specific URL', () => {
+    setBrowserLanguage('en-GB');
     render(<BerlinReport />);
-
-    expect(screen.getByText('Keine offizielle Seite. Alle Angaben ohne Gewähr.')).toBeInTheDocument();
+    const sbahn = screen.getByRole('link', { name: /Open website: S-Bahn Berlin \(/ });
+    expect(sbahn).toHaveAttribute('href', 'https://sbahn.berlin/en/contact');
+    expect(sbahn).toHaveAttribute('target', '_blank');
+    expect(sbahn).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
-  it('has proper aria-labels for accessibility', () => {
+  it('links hotlines with an international tel: number', () => {
+    setBrowserLanguage('de-DE');
     render(<BerlinReport />);
-
-    // Check that links have aria-labels
-    const links = screen.getAllByRole('link');
-    expect(links.length).toBeGreaterThan(0);
-
-    // Check specific service links
-    const ordnungsamtLinks = screen.getAllByText(/Website öffnen/);
-    expect(ordnungsamtLinks.length).toBeGreaterThan(0);
+    expect(screen.getByRole('link', { name: /Gasgeruch.*030 7872 72/ })).toHaveAttribute(
+      'href',
+      'tel:+4930787272'
+    );
   });
 });

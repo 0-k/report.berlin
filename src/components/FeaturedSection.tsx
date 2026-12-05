@@ -1,38 +1,38 @@
 import { MapPin } from 'lucide-react';
-import { Language, Content } from '../types';
+import type { Language, Service } from '../types';
+import { urlFor } from '../data/services';
+import { ui } from '../data/ui';
 
 interface FeaturedSectionProps {
   lang: Language;
-  t: Content;
+  service: Service;
 }
 
-export default function FeaturedSection({ lang, t }: FeaturedSectionProps) {
+export default function FeaturedSection({ lang, service }: FeaturedSectionProps) {
+  const t = ui[lang];
+  const name = service.name[lang];
   return (
-    <div className="mb-8">
-      <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-6 text-white shadow-lg">
-        <h2 className="text-2xl font-bold mb-3 flex items-center gap-2">
-          <MapPin className="w-7 h-7" />
-          {t.categories.featured}
+    <section aria-labelledby="featured-title" className="mb-8">
+      <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg p-6 text-white shadow-lg">
+        <h2 id="featured-title" className="text-2xl font-bold mb-3 flex items-center gap-2">
+          <MapPin aria-hidden="true" className="w-7 h-7" />
+          {t.featured}
         </h2>
         <div className="bg-white rounded-lg p-5 text-gray-900">
-          <h3 className="font-bold text-xl mb-2">{t.services.ordnungsamt.name}</h3>
-          <p className="text-gray-600 mb-4">{t.services.ordnungsamt.desc}</p>
-          <p className="text-sm text-gray-700 mb-4 italic">
-            {lang === 'de'
-              ? 'Das Ordnungsamt-Portal ist eine zentrale Anlaufstelle für viele Meldungen in Berlin. Viele offizielle Stellen verlinken hierher.'
-              : 'The Public Order Office portal is a central hub for many reports in Berlin. Many official sites link here.'}
-          </p>
+          <h3 className="font-bold text-xl mb-2">{name}</h3>
+          <p className="text-gray-600 mb-4">{service.desc[lang]}</p>
           <a
-            href={t.services.ordnungsamt.url}
+            href={urlFor(service, lang)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${lang === 'de' ? 'Jetzt melden bei' : 'Report now to'} ${t.services.ordnungsamt.name}`}
-            className="inline-block px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors shadow"
+            aria-label={`${t.featuredCta}: ${name} (${t.opensIn})`}
+            className="inline-block px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-lg transition-colors"
           >
-            {lang === 'de' ? 'Jetzt melden →' : 'Report now →'}
+            {t.featuredCta} →
           </a>
+          <p className="text-sm text-gray-600 mt-3">{t.featuredHint}</p>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
