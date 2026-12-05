@@ -183,7 +183,7 @@ export default function BerlinReport() {
             {' · '}
             <a
               className="underline underline-offset-2 hover:bg-signal"
-              href="https://www.martinklein.co/privacy/"
+              href={lang === 'de' ? 'https://www.martinklein.co/datenschutz/' : 'https://www.martinklein.co/privacy/'}
             >
               {t.privacy}
             </a>
