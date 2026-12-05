@@ -13,11 +13,7 @@ const OPTIONS: { value: Language; short: string; long: string }[] = [
 
 export default function LanguageSwitch({ lang, label, onChange }: LanguageSwitchProps) {
   return (
-    <div
-      role="group"
-      aria-label={label}
-      className="inline-flex rounded-lg border-2 border-gray-300 bg-white p-0.5"
-    >
+    <div role="group" aria-label={label} className="inline-flex border-2 border-ink bg-white">
       {OPTIONS.map((o) => (
         <button
           key={o.value}
@@ -26,8 +22,8 @@ export default function LanguageSwitch({ lang, label, onChange }: LanguageSwitch
           aria-pressed={lang === o.value}
           aria-label={o.long}
           onClick={() => lang !== o.value && onChange(o.value)}
-          className={`px-3 py-1 rounded-md text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${
-            lang === o.value ? 'bg-blue-600 text-white' : 'text-gray-700 hover:bg-gray-100'
+          className={`px-2.5 py-0.5 font-display text-base font-extrabold tracking-wider transition-colors ${
+            lang === o.value ? 'bg-ink text-white' : 'text-ink hover:bg-signal'
           }`}
         >
           {o.short}

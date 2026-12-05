@@ -42,3 +42,24 @@ describe('telHref', () => {
     expect(telHref('112')).toBe('tel:112');
   });
 });
+
+describe('search', () => {
+  it('ignores case, umlauts and ß, and needs every word', async () => {
+    const { matches, normalize } = await import('../search');
+    expect(normalize('Straße Müll')).toBe('strasse mull');
+    const ordnungsamt = services.find((s) => s.id === 'ordnungsamt')!;
+    expect(matches(ordnungsamt, 'sperrmull')).toBe(true);
+    expect(matches(ordnungsamt, 'pothole')).toBe(true);
+    expect(matches(ordnungsamt, 'pothole gas')).toBe(false);
+    expect(matches(ordnungsamt, '   ')).toBe(true);
+  });
+
+  it('finds the right entry for common searches', async () => {
+    const { matches } = await import('../search');
+    const ids = (q: string) => services.filter((s) => matches(s, q)).map((s) => s.id);
+    expect(ids('gasgeruch')).toEqual(['gas']);
+    expect(ids('fahrstuhl')).toContain('aufzuege');
+    expect(ids('stromausfall')).toContain('strom');
+    expect(ids('street lamp')).toContain('beleuchtung');
+  });
+});
